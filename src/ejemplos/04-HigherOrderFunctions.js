@@ -8,9 +8,14 @@ function saludar(nombre, callback) {
 saludar('Estudiante', function() {
   console.log('Callback ejecutado');
 });
+
+
+
 const numeros = [1, 2, 3];
 
-numeros.forEach(function(numero) {
+// Estos son High order functions porque reciben una función como argumento (callback) y/o devuelven una función
+
+numeros.forEach((numero) => {
   console.log(numero);
 });
 
@@ -22,6 +27,8 @@ const dobles = numeros.map((numero) => {
   return numero * 2;
 });
 
+
+
 // console.log(dobles);
 
 const pares = numeros.filter((numero) => {
@@ -30,17 +37,26 @@ const pares = numeros.filter((numero) => {
 
 // console.log(pares);
 
+
+
 // Callback Sincrono
 
 console.log("antes");
 [1,2,3].forEach(n => console.log(n));
 console.log("despues");
+// esto imprime "antes", luego los numeros 1, 2 y 3, y finalmente "despues", porque el callback de forEach se ejecuta inmediatamente para cada elemento del array, sin esperar a que termine el proceso para imprimir el siguiente
+
+
 
 // Callback Asincrono
 
 console.log("antes");
 setTimeout(() => console.log("despues"), 0);
 console.log("entre");
+// esto imprime "antes", luego "entre" y finalmente "despues", porque el callback de setTimeout se ejecuta después de que el código sincrono ha terminado, incluso si el tiempo de espera es 0ms
+
+
+
 
 
 // Ejemplos 
